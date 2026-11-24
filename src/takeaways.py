@@ -19,8 +19,8 @@ TAKEAWAYS = {
         ko="기사 단위 지표를 왕대끼리 비교할 때 먼저 봐야 할 보정 변수다. 기사 수가 같아도 중앙값이 두 배면 기록량은 두 배다.",
         en="The first thing to check before comparing article-based metrics across reigns: equal article counts with twice the median length mean twice as much text."),
     "saron_share": dict(
-        ko="사관의 논평이 어느 시기의 실록에 들어 있는지를 보여 준다. 정조실록 이후 0이라는 사실은 「사론을 통한 평가」를 인용할 수 있는 시기가 선조~영조로 한정된다는 뜻이다.",
-        en="Shows which editions carry the historians' own judgments at all. Zero from Jeongjo onward means commentary can be cited only for Seonjo to Yeongjo."),
+        ko="사관의 논평이 어느 시기의 실록에 들어 있는지를 보여 준다. 국편 XML 의 사론 표시는 성종실록(658건)부터 많아져 중종 · 명종 · 선조실록에서 가장 많고 영조실록까지 이어지며, 그 앞에도 몇 건씩 있다. 정조실록 이후는 0이라, 「사론을 통한 평가」는 정조 이후의 실록에서는 찾을 수 없다.",
+        en="Shows which editions carry the historians' own judgments at all. The NIKH comment tags grow common from the Seongjong records (658 articles), peak in the Jungjong, Myeongjong and Seonjo records and continue to Yeongjo, with a few earlier; from Jeongjo onward there are none, so no historian's judgment can be cited from those records."),
     "empty_month_share": dict(
         ko="기사가 없는 달은 「그때 아무 일도 없었다」가 아니라 「기록이 없다」로 읽어야 한다. 시계열 지표에서 그 달의 0은 결측으로 다루는 것이 안전하다.",
         en="An empty month means no record, not no events. In any time series, treat those zeros as missing rather than as quiet months."),
@@ -55,8 +55,8 @@ TAKEAWAYS = {
         ko="소빙기 가설을 실록으로 검증할 때의 결론은 「1500~1750년 전체가 아니라 1640~1719년」이다. 다만 키워드 정밀도가 54%라 절대 수치보다 연대 간 비교로만 쓴다.",
         en="Tested against the Sillok, the Little Ice Age hypothesis is supported for 1640–1719 rather than across 1500–1750. Because keyword precision is only 54%, use the series for comparisons between decades, not as absolute counts."),
     "clan_concentration": dict(
-        ko="벌열화 통설을 수치로 확인한 것이다. 상위 10개 성관의 고위직 점유율이 17세기부터 19세기 전반까지 계속 올랐고, 본관 결측을 비관적으로 채운 하한에서도 추세가 남는다. 성관은 가문보다 넓은 단위라는 점만 잊지 않으면 논문에 인용할 수 있다.",
-        en="Puts a number on the thesis of oligarchic concentration: the top-10 clan share of high office rose from the 17th century to the early 19th, and the rise holds even under a pessimistic lower bound. Citable, provided a clan is understood to be wider than a lineage."),
+        ko="벌열화 통설을 수치로 확인한 것이다. 상위 10개 성관의 고위직 점유율(재표집 평균)이 1600~1649년부터 1800~1849년까지 다섯 구간 내리 올랐고, 본관 결측을 비관적으로 채운 하한도 1700~1749년에 한 번 조금 낮아질 뿐 같은 흐름이다. 성관은 가문보다 넓은 단위라는 점만 잊지 않으면 논문에 인용할 수 있다.",
+        en="Puts a number on the thesis of oligarchic concentration: the top-10 clan share of high office (resampled mean) rose in each of the five periods from 1600–1649 to 1800–1849, and a pessimistic lower bound follows the same course, dipping slightly only in 1700–1749. Citable, provided a clan is understood to be wider than a lineage."),
     "royal_lecture_share": dict(
         ko="경연 기사 비율은 「경연이 열렸다」는 기사의 비율로 읽어도 좋다(정밀도 82%). 왕대 간 차이가 크므로 왕의 통치 양식을 비교하는 변수로 쓸 수 있다.",
         en="Safe to read as the share of articles in which a lecture was actually held (82% precision). The spread between reigns makes it a usable variable for comparing styles of rule."),
@@ -67,8 +67,8 @@ TAKEAWAYS = {
         ko="실록의 사법 기사 비중은 일상 재판량이 아니라 옥사의 강도를 따른다. 조선 사법의 「양」을 실록으로 재려는 시도는 이 봉우리들을 먼저 설명해야 한다.",
         en="The share of justice articles tracks the intensity of political trials, not routine litigation. Any attempt to measure Joseon's judicial caseload from the Sillok must first explain these peaks."),
     "death_penalty_mention": dict(
-        ko="「사형 기사 수」를 사형 집행 수로 인용하면 안 된다는 것을 표본으로 보인 지표다. 세종실록의 정점은 판결 재가 기록이다. 집행 통계는 『심리록』·『일성록』·『추관지』에서 구해야 하고, 실록은 그 가운데 4%만 담고 있다(유승희 2007).",
-        en="A sample-based warning against quoting death-penalty articles as executions: the Sejong peak is sentencing paperwork. Execution statistics should be drawn from the Simnirok, Ilseongnok and Chugwanji; the Sillok holds about 4% of those cases (Yu 2007)."),
+        ko="「사형 기사 수」를 사형 집행 수로 인용하면 안 된다는 것을 표본으로 보인 지표다. 1900년 전 언급이 가장 많은 1400~1449년(대부분 세종 연간)도 표본으로 보면 판결 · 재가 · 감형 기록이 대부분이다. 집행 통계는 『심리록』·『일성록』·『추관지』에서 구해야 하고, 실록은 그 가운데 4%만 담고 있다(유승희 2007).",
+        en="A sample-based warning against quoting death-penalty articles as executions: even 1400–1449, the highest period before 1900 (mostly the Sejong reign), is mostly sentencing, approval and commutation paperwork in the sample. Execution statistics should be drawn from the Simnirok, Ilseongnok and Chugwanji; the Sillok holds about 4% of those cases (Yu 2007)."),
     "relief_share": dict(
         ko="진휼·흉년 기사는 정밀도 81%로 실제 기근·구휼 조치를 잘 가리킨다. 경신·을병 대기근 연도에 봉우리가 서므로 기근 연표의 1차 후보 목록으로 쓸 수 있다.",
         en="With 81% precision, relief and famine articles point to real crises and relief measures; the peaks in the 1670–71 and 1695–96 famines make the series a first draft of a famine chronology."),

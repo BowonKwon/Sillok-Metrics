@@ -19,7 +19,7 @@ Fields
 SITE = {
     "ko": {"title": "실록 메트릭스", "subtitle": "조선왕조실록을 기사 단위로 센 수치와, 수치마다 붙인 신뢰도"},
     "en": {"title": "Sillok Metrics", "subtitle": "The Veritable Records of the Joseon Dynasty counted article by article, with a reliability card on every number"},
-    "version": "1.2.12",
+    "version": "1.2.13",
 }
 
 SERIES = {
@@ -246,11 +246,11 @@ METRICS = [
     dict(id="clan_concentration", series="D", table="d_clan", unit="share", fmt=".3f", reliability="exact",
          ko=dict(name="고위직 첫 임명자의 성관 집중도", definition="정승·판서·참판·대사헌·대사간·도승지·관찰사·대제학에 처음 임명된 사람을 50년 구간으로 묶어 상위 10개 성관의 점유율, HHI, 유효 성관 수를 구한 값.",
                  formula="국편 관직 이력에서 첫 임명 연도; 성관은 인물 데이터, 결측은 문과방목으로 보충(보충 정확도 91%). 구간마다 247명으로 재표집한 평균과 95% 구간, 남은 결측을 모두 별개 성관으로 본 하한을 함께 둔다.",
-                 reading="상위 10 점유율이 0.28(1392–1449)에서 0.45(1800–1849)로 오른다. 같은 기간 문과 급제자 집단의 집중(0.22→0.33)보다 크다. 두 집단은 구성·결측·연결 조건이 달라, 이 차이를 곧 「승진 단계의 효과」로 읽지는 않는다 — 개인별 급제→임명 추적이 있어야 한다.",
+                 reading="상위 10 점유율이 0.28(1392–1449)에서 0.45(1800–1849)로 오른다. 같은 구간 문과 급제자 집단의 집중(0.21→0.32)보다 크다. 두 집단은 구성·결측·연결 조건이 달라, 이 차이를 곧 「승진 단계의 효과」로 읽지는 않는다 — 개인별 급제→임명 추적이 있어야 한다.",
                  caveat="성관은 가계보다 넓다. 1850년 이후는 결측 20%가 남아 유보. 보충 정확도 91.0%는 성관을 이미 아는 첫 임명자 2,279명에게 같은 규칙을 적용해 잰 값(일치/불일치만의 비율)이고, 재표집은 seed 20261101·구간당 247명·1,000회다."),
          en=dict(name="Clan concentration among first appointees to high office", definition="People first appointed as state councilor, minister, vice-minister, inspector-general, censor-general, chief royal secretary, provincial governor or director of the academy, grouped in 50-year periods: top-10 clan share, HHI and effective number of clans.",
                  formula="First appointment year from NIKH office records; clan from the person data, gaps filled from the examination roster (91% fill accuracy). Resampled to 247 per period with 95% intervals, plus a lower bound treating remaining gaps as distinct clans.",
-                 reading="Top-10 share rises from 0.28 (1392–1449) to 0.45 (1800–1849), more than among examination passers over the same period (0.22→0.33). The two groups differ in composition, missingness and matching, so the gap is not read as a promotion effect; that would need person-level tracking from examination to office.",
+                 reading="Top-10 share rises from 0.28 (1392–1449) to 0.45 (1800–1849), more than among examination passers over the same periods (0.21→0.32). The two groups differ in composition, missingness and matching, so the gap is not read as a promotion effect; that would need person-level tracking from examination to office.",
                  caveat="A clan is wider than a lineage. After 1850 the clan of 20% of appointees remains unidentified, so the last period is provisional. The 91.0% fill accuracy is the agreement rate when the same rule is applied to the 2,279 first appointees whose clan is already known (computed over agree/disagree cases only); resampling uses seed 20261101, 247 per period, 1,000 draws.")),
     dict(id="royal_lecture_share", series="D", table="d_lecture", unit="share", fmt=".1%", reliability="sampled-precision",
          ko=dict(name="경연 기사 비율", definition="경연·조강·주강·석강·야대 표현이 나오는 기사의 비율(왕대별)과, 표본에서 「실시」 기사의 정밀도.",
@@ -284,11 +284,11 @@ METRICS = [
     dict(id="death_penalty_mention", series="E", table="e_death", unit="per 1,000", fmt=".1f", reliability="sampled-precision",
          ko=dict(name="사형 언급 기사", definition="사형 표현(참·교·능지·사사·복주 등)이 나오는 「사법-행형」 기사의 비율과, 표본 240건 코딩으로 잰 「기사 안에서 집행이 확인되는」 비율의 보정치.",
                  formula="언급 기사 / 전체 기사 × 1,000; 보정치 = 언급 기사 비율 × 구간별 집행 확인율. 집행 확인율의 분모는 그 구간에서 뽑힌 표본 기사 전체(사건이 아닌 기사 포함)라 전체 언급 기사에 바로 곱할 수 있다(윌슨 95% 구간).",
-                 reading="세종실록의 정점은 판결 재가 기록이지 집행이 아니다(표본 20건 중 집행 확인 2). 표본에서는 1550~1749년 구간의 집행 확인율이 높게 나오지만 구간당 20건이라 구간은 넓다.",
+                 reading="1900년 전 구간에서 가장 높은 1400~1449년(대부분 세종 연간)의 언급은 판결 · 재가 · 감형 기록이 대부분이고 집행이 아니다(표본 20건 중 집행 확인 2). 마지막 구간 1900~1910년은 1,000건당 14.6으로 더 높지만 11년 · 기사 6,221건의 구간이다. 표본에서는 1550~1749년 구간의 집행 확인율이 높게 나오지만 구간당 20건이라 구간은 넓다.",
                  caveat="이것은 집행 통계가 아니다. 『심리록』·『추관지』·『일성록』이 집행에 더 가깝다."),
          en=dict(name="Articles mentioning the death penalty", definition="Share of 'justice–punishment' articles with a capital-punishment term (beheading, strangulation, dismemberment, poison, execution and others), and a corrected value from a coded sample of 240 for 'execution confirmed in the article'.",
                  formula="Articles with a mention / all × 1,000; corrected = mention rate × execution-confirmed rate per period. The rate's denominator is every sampled article of the period (non-event articles included), so it applies directly to all articles with a mention (Wilson 95%).",
-                 reading="The Sejong peak is sentencing paperwork, not executions (2 confirmed of 20 sampled). The sample shows higher confirmation rates in 1550–1749, but with 20 per period the intervals are wide.",
+                 reading="The highest period before 1900, 1400–1449 (mostly the Sejong reign), is mostly sentencing, approval and commutation paperwork, not executions (2 confirmed of 20 sampled). The last period, 1900–1910, is higher at 14.6 per 1,000, but it spans 11 years and 6,221 articles. The sample shows higher confirmation rates in 1550–1749, but with 20 per period the intervals are wide.",
                  caveat="Not an execution statistic; the Simnirok, Chugwanji and Ilseongnok come closer."),
          external=dict(ko="유승희(2007): 일성록 사죄 2,853건 중 실록에 보이는 사건 111건.", en="Yu Seung-hui (2007): 111 of 2,853 Ilseongnok capital cases appear in the Sillok.")),
     dict(id="relief_share", series="E", table="e_relief", unit="share", fmt=".1%", reliability="sampled-precision",

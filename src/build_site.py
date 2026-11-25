@@ -27,7 +27,7 @@ from rel_gloss import add_gloss, GLOSS_CSS  # 1.2.10: plain-language notes for t
 
 VERSION = SITE["version"]
 import site_nav  # 1.2.11: section ids, section lists, a button back to the list
-BUILD_DATE = "2026-11-24"
+BUILD_DATE = "2026-11-25"
 REPO = "https://github.com/BowonKwon/Sillok-Metrics"
 NIKH = "https://sillok.history.go.kr"
 
@@ -291,9 +291,9 @@ def page(lang: str, title: str, body: str, depth: int = 1, desc: str = "", activ
            ("metrics", f"{root}{lang}/metrics/index.html", t["nav_metrics"]), ("prior", f"{root}{lang}/prior.html", t["nav_prior"]),
            ("reading", f"{root}{lang}/reading.html", t["nav_reading"]), ("data", f"{root}{lang}/data.html", t["nav_data"]), ("method", f"{root}{lang}/method.html", t["nav_method"])]
     navh = "".join(f'<a href="{h}"{" class=\"on\"" if k == active else ""}>{n}</a>' for k, h, n in nav)
-    attribution = ("본 사이트의 집계는 교육부 국사편찬위원회가 공공누리 제1유형으로 개방한 「조선왕조실록 정보_실록원문」·「부가정보 인물 데이터」와 한국학중앙연구원 「조선조문과급제자」(공공데이터포털)를 이용하였습니다."
+    attribution = ("본 사이트의 집계는 교육부 국사편찬위원회가 공공데이터포털에 개방한 조선왕조실록·승정원일기·고려사·고려사절요 원문과 인물 데이터(공공누리 제1유형 또는 이용허락범위 제한 없음, 고종·순종실록은 제4유형), 기상청 ASOS(공공누리 제1유형), 한국학중앙연구원 「조선조문과급제자」를 이용하였습니다. 자료별 출처 표시와 이용 조건은 방법 면과 LICENSE.md 에 있습니다."
                    if lang == "ko" else
-                   "Counts on this site use the 'Veritable Records — original text' and 'supplementary person data' released by the National Institute of Korean History under KOGL Type 1, and the civil-examination roster of the Academy of Korean Studies (data.go.kr).")
+                   "Counts on this site use the Veritable Records, Seungjeongwon Ilgi, Goryeosa and Goryeosa-jeolyo texts and the person data released by the National Institute of Korean History on data.go.kr (KOGL Type 1 or without restriction; the Gojong and Sunjong records KOGL Type 4), KMA ASOS (KOGL Type 1) and the civil-examination roster of the Academy of Korean Studies. Attribution and terms for each source are on the Method page and in LICENSE.md.")
     return f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title) if title == t['site'] else esc(title) + ' — ' + t['site']}</title><meta name="description" content="{esc(desc or t['tagline'])}">
@@ -1158,11 +1158,11 @@ def prior_page(D, lang):
 
 def data_page(D, lang, files):
     t = T[lang]
-    body = [f"<h1>{t['nav_data']}</h1>", take_block((f"기사 테이블 한 장(articles.csv.gz, {D.ed.n_articles.sum() / 1e4:.0f}만 행)이 이 사이트의 뼈대다. 지표는 전부 그 표와 천문 표에서 다시 만들 수 있고, 코딩 판정도 전부 들어 있다. 원문은 없고 기사 ID로 국편에 간다." if lang == "ko" else
-                                                       f"One article table (articles.csv.gz, {D.ed.n_articles.sum() / 1e3:.0f}k rows) is the backbone; every metric can be rebuilt from it and the astronomical tables, and every coding judgment is included. No text — article IDs link to NIKH."), lang, small=True), '<p class="lead">' + ("모든 표를 CSV로 내려받을 수 있다. datapackage.json 에 파일마다 라이선스와 원자료를 적었다. 기사 테이블(articles.csv)은 기사마다 한 행이며 본문은 들어 있지 않다." if lang == "ko" else "Every table is downloadable as CSV; datapackage.json lists the license and sources of each file. The article table (articles.csv) has one row per article and no text.") + "</p>",
+    body = [f"<h1>{t['nav_data']}</h1>", take_block((f"기사 테이블 한 장(articles.csv.gz, {D.ed.n_articles.sum() / 1e4:.0f}만 행)이 이 사이트의 뼈대다. 지표 대부분은 그 표와 천문 표에서 다시 만들 수 있고(성관 지표는 인물·문과 자료, 사료 셋 계열은 확장 기사 표, 날씨 계열은 승정원일기 날 표와 외부 자료가 더 든다), 코딩 판정도 전부 들어 있다. 원문을 통째로 싣지는 않았다. 기사 표에는 기사 제목, 키워드 표에는 키워드 앞뒤의 짧은 발췌, 코딩 표에는 판정 근거로 옮긴 인용이 있고(짧은 기사는 발췌가 곧 기사 전체이고, 정밀도 표본의 경연 기사 110건은 기사 전체), 나머지 본문은 기사 ID로 국편에서 읽는다." if lang == "ko" else
+                                                       f"One article table (articles.csv.gz, {D.ed.n_articles.sum() / 1e3:.0f}k rows) is the backbone; most metrics can be rebuilt from it and the astronomical tables (the clan metrics also need the person and examination data, the three-sources series the extended article table, the weather series the Ilgi day table and outside datasets), and every coding judgment is included. The records are not republished as a whole: the article table has titles, the keyword tables short excerpts around keywords and the coding tables the quotations behind each judgment (for short articles and the 110 royal-lecture sample articles, the whole article) — article IDs link to NIKH for the full text."), lang, small=True), '<p class="lead">' + ("모든 표를 내려받을 수 있다(대개 CSV, 일부 JSON). datapackage.json 에 표마다 라이선스와 원자료를 적었다(코딩 판정 폴더 coding/ 은 빼고). 기사 테이블(articles.csv.gz)은 기사마다 한 행이며 기사 제목은 있고 본문은 없다(고종·순종실록 행은 제목도 비웠다)." if lang == "ko" else "Every table is downloadable (mostly CSV, a few JSON); datapackage.json lists the license and sources of each table (the coding folder coding/ aside). The article table (articles.csv.gz) has one row per article with its title but no text (titles are blank in the Gojong and Sunjong rows).") + "</p>",
             '<div class="files">' + "".join(f'<a href="../data/{f}">{f}</a>' for f in files) + "</div>",
             '<p class="files"><a href="../data/datapackage.json">datapackage.json</a></p>',
-            '<h2 id="license">' + t["license"] + "</h2><p>" + ("파생 표: 공공누리 제1유형 원자료의 2차 저작물로, 원자료 출처 표시를 유지하는 한 자유롭게 쓸 수 있다(이 사이트의 자체 저작 부분은 CC BY 4.0). 고종·순종실록(제4유형) 행은 본문을 담지 않은 건수·메타데이터만이며 `license` 열에 KOGL-4 로 표시했다 — 상업적 이용은 삼가 달라. 코드: MIT. 원문·인물 데이터는 국사편찬위원회, 문과방목은 한국학중앙연구원의 것이다." if lang == "ko" else "Derived tables are derivative works of KOGL Type 1 sources and may be used freely as long as the source attribution is kept (this site's own contributions: CC BY 4.0). Rows from the Gojong and Sunjong records (Type 4) carry counts and metadata only, no text, and are marked KOGL-4 in the `license` column; please refrain from commercial use of those rows. Code: MIT. Original text and person data belong to the National Institute of Korean History; the examination roster to the Academy of Korean Studies.") + "</p>"]
+            '<h2 id="license">' + t["license"] + "</h2><p>" + ("파생 표: 원자료의 2차 저작물이며, 이 사이트의 자체 저작 부분은 CC BY 4.0 이다. 원자료마다 조건이 달라 저장소의 LICENSE.md 에 모두 적었다 — 실록(태조~철종)·승정원일기·고려사절요와 기상청 ASOS 는 공공누리 제1유형(출처 표시), 인물 데이터·고려사·문과방목은 이용허락범위 제한 없음(쓴 판 기준), 승정원일기 날씨 대조에 쓴 Zenodo 자료 두 건은 CC BY 4.0 이다(저자·제목·DOI 와 표시 방법은 LICENSE.md). 고종·순종실록(공공누리 제4유형 — 출처 표시·상업적 이용 금지·변경 금지)은 본문을 건수 계산과 사형 표본 38건의 판정에만 읽었다. 기사 표(articles.csv.gz)의 그 행 32,800개는 제목 없이 메타데이터와 건수만 담아 `license` 열에 KOGL-4 로 표시했고, 키워드 표의 그 행은 발췌를 비웠고, 사형 표본(coding/)의 그 38행은 판정만 남기고 제목·인용·요약을 비웠다. 판·왕대·연도별 집계표에도 그 건수가 들어가며, datapackage.json 은 그런 표마다 고종·순종실록을 출처로 적었다. 그 행을 다시 쓸 때는 제4유형 조건을 따라 달라(제4유형이 파생 메타데이터·건수·판정에 미치는지는 이 저장소가 판단하지 않는다 — LICENSE.md). 코드: MIT. 원문·인물 데이터는 국사편찬위원회, 문과방목은 한국학중앙연구원의 것이다." if lang == "ko" else "Derived tables are derivative works of the sources; this site's own contributions are CC BY 4.0. The sources' terms differ and are all listed in the repository's LICENSE.md: the Veritable Records (Taejo–Cheoljong), the Seungjeongwon Ilgi, the Goryeosa-jeolyo and KMA ASOS are KOGL Type 1 (attribution); the person data, the Goryeosa and the examination roster were released without restriction (versions used); the two Zenodo datasets used for the Ilgi weather comparison are CC BY 4.0 (authors, titles, DOIs and how to credit them are in LICENSE.md). The text of the Gojong and Sunjong records (KOGL Type 4 — attribution, non-commercial, no derivatives) was read only to compute counts and to code 38 articles of the death-penalty sample. Their 32,800 rows in the article table (articles.csv.gz) carry metadata and counts with no title and are marked KOGL-4 in the `license` column; their rows in the keyword table have the excerpt blanked; their 38 rows in the death-penalty sample (coding/) keep the judgments with title, quote and summary blanked. Their counts also enter the tables by edition, reign and year, and datapackage.json lists the Gojong–Sunjong source for each such table. Please follow KOGL Type 4 when reusing those rows (this repository does not settle whether it reaches derived metadata, counts and judgments; see LICENSE.md). Code: MIT. Original text and person data belong to the National Institute of Korean History; the examination roster to the Academy of Korean Studies.") + "</p>"]
     return page(lang, t["nav_data"], "".join(body), depth=1, active="data")
 
 
@@ -1197,7 +1197,7 @@ METHOD_EXT_KO
 <h2 id="prior">선행 연구</h2>
 <p>이 사이트가 새로 보태는 것은 기사 단위 메타 테이블, 키워드 지표의 정밀도, 일식 기사의 유형별 일치율, 판본 쌍의 같은 잣대 비교, 광해군일기 산삭의 글자 단위 계량이다. 왕별 기사 수(Bak & Oh 2015), 조선 일식 기록 집계(안영숙·이용삼 2004), 조선 전기 사론 수(차장섭), 실록의 형옥 기사 수(유승희 2007)는 이미 있는 수치이므로 「선행 결과」 면에서 재계산과 나란히 보인다.</p>
 <h2 id="attribution">출처 표시</h2>
-<p>본 저작물은 '교육부 국사편찬위원회'에서 2022년 작성하여 공공누리 제1유형으로 개방한 '조선왕조실록 정보_실록원문'·'조선왕조실록 정보_부가정보 인물 데이터'를 이용하였으며, 해당 저작물은 '공공데이터포털(https://www.data.go.kr/data/15053647/fileData.do · /15053645/fileData.do)'에서 무료로 다운받으실 수 있습니다. 성관 보충에는 '한국학중앙연구원'이 공공데이터포털(https://www.data.go.kr/data/15052752/fileData.do)에 개방한 '조선조문과급제자'를 이용하였습니다. 천문 계산은 NASA/JPL DE406, 일식 목록은 Espenak & Meeus (NASA/TP-2006-214141)를 썼다.</p>
+<p>본 저작물은 '교육부 국사편찬위원회'가 공공누리 제1유형으로 개방한 「교육부 국사편찬위원회_조선왕조실록 정보_실록원문_20260821」(https://www.data.go.kr/data/15053647/fileData.do), 「교육부 국사편찬위원회_승정원일기 정보_20260818」(https://www.data.go.kr/data/15064218/fileData.do), 「교육부 국사편찬위원회_한국사데이터베이스 정보_고려사절요 원문_20230518」(https://www.data.go.kr/data/15115521/fileData.do)과 '기상청'이 공공누리 제1유형으로 개방한 「기상청_지상(종관, ASOS) 일자료 조회서비스」(https://www.data.go.kr/data/15059093/openapi.do)를 이용하였으며, 해당 저작물은 공공데이터포털에서 무료로 내려받거나 조회할 수 있습니다. '교육부 국사편찬위원회'가 이용허락범위 제한 없이 개방한 「교육부 국사편찬위원회_조선왕조실록 정보_부가정보 인물 데이터_20231101」(https://www.data.go.kr/data/15053645/fileData.do)·「교육부 국사편찬위원회_한국사데이터베이스 정보_고려사 원문_20221103」(https://www.data.go.kr/data/15053637/fileData.do)과 '한국학중앙연구원'이 개방한 「한국학중앙연구원_조선조문과급제자_20200929」(https://www.data.go.kr/data/15052752/fileData.do)도 이용하였습니다. 고종·순종실록은 「교육부 국사편찬위원회_조선왕조실록 정보_고순종실록 원문_20260821」(공공누리 제4유형, https://www.data.go.kr/data/15053646/fileData.do)을 건수 계산과 사형 표본 38건의 판정에만 썼고, 그 제목·발췌·인용은 싣지 않았다. 승정원일기 날씨 대조에는 Lee·Shin·Hong 과 Lyu 외의 Zenodo 데이터셋(CC BY 4.0)을 썼다. 천문 계산은 NASA/JPL DE406, 일식 목록은 Espenak & Meeus (NASA/TP-2006-214141)를 썼다. 자료마다의 이용 조건은 저장소의 LICENSE.md 에 있다.</p>
 <h2 id="versions">판</h2><p>1.0 (2026-11-02) — 첫 공개. 지표 24개, 판본 30종, 왕대 25.<br>1.1 (2026-11-02) — 고종·순종실록을 건수 집계에 포함(판본 33종, 왕대 27). 계열 C 와 표본 코딩은 태조~철종 그대로.<br>1.1.1 (2026-11-02) — 왕대 요약문의 동률 순위 표기 정정: 사론 비율이 0 인 왕대 10 을 각각 「18위」로 적던 것을 「10대가 같은 값」으로 바꿨다. 수치·표·데이터 파일은 그대로.<br>VERSION_KO</p>
 """
     en = f"""
@@ -1225,7 +1225,7 @@ METHOD_EXT_EN
 <h2 id="prior">Prior work</h2>
 <p>New here: the article-level table, precision for keyword metrics, eclipse match rates by article type, like-for-like comparison of edition pairs, and character-level deletion counts for the Daily Records of Gwanghaegun. Articles per reign (Bak & Oh 2015), Joseon eclipse records (Ahn & Lee 2004), early-Joseon historians' comments (Cha) and Sillok criminal cases (Yu 2007) already existed and are shown next to the recount on the Prior results page.</p>
 <h2 id="attribution">Attribution</h2>
-<p>This work uses the 'Veritable Records of the Joseon Dynasty — original text' and '— supplementary person data' created by the National Institute of Korean History (Ministry of Education) in 2022 and released under KOGL Type 1 on the Korean public data portal (https://www.data.go.kr/data/15053647/fileData.do · /15053645/fileData.do), and the 'Successful candidates of the civil service examination' released by the Academy of Korean Studies (https://www.data.go.kr/data/15052752/fileData.do). Astronomy: NASA/JPL DE406; eclipse canon: Espenak & Meeus (NASA/TP-2006-214141).</p>
+<p>Under KOGL Type 1 this work uses the National Institute of Korean History's 'Veritable Records of the Joseon Dynasty — original text' (version 20260821, https://www.data.go.kr/data/15053647/fileData.do), 'Seungjeongwon Ilgi' (20260818, https://www.data.go.kr/data/15064218/fileData.do) and 'Goryeosa-jeolyo original text' (20230518, https://www.data.go.kr/data/15115521/fileData.do), and the Korea Meteorological Administration's ASOS daily data service (https://www.data.go.kr/data/15059093/openapi.do); released without restriction, it uses NIKH's supplementary person data (20231101, https://www.data.go.kr/data/15053645/fileData.do) and Goryeosa original text (20221103, https://www.data.go.kr/data/15053637/fileData.do) and the Academy of Korean Studies' roster of successful civil-examination candidates (version 20200929, https://www.data.go.kr/data/15052752/fileData.do). The Gojong and Sunjong records (NIKH, version 20260821, KOGL Type 4, https://www.data.go.kr/data/15053646/fileData.do) are used only for counts and for coding 38 articles of the death-penalty sample; no title, excerpt or quotation from them is published. The Seungjeongwon Ilgi weather comparison uses the Zenodo datasets of Lee, Shin & Hong and of Lyu et al. (CC BY 4.0). Astronomy: NASA/JPL DE406; eclipse canon: Espenak & Meeus (NASA/TP-2006-214141). The terms of every source are in the repository's LICENSE.md.</p>
 <h2 id="versions">Versions</h2><p>1.0 (2026-11-02) — first release: 24 metrics, 30 editions, 25 reigns.<br>1.1 (2026-11-02) — Gojong and Sunjong added to the counts (33 editions, 27 reigns); series C and sample coding unchanged (Taejo–Cheoljong).<br>1.1.1 (2026-11-02) — tie wording fixed in the reign summaries: the ten reigns with no historian's comment were each shown as a solitary "rank 18"; they now say how many reigns share the value. No number, table or data file changed.<br>VERSION_EN</p>
 """
     ko = ko.replace("METHOD_EXT_KO", method_ext(D, "ko", esc)).replace("VERSION_KO", VERSION_LINE["ko"].replace("{BUILD_DATE}", BUILD_DATE))
@@ -1292,6 +1292,35 @@ GZIP_FILES = {"articles.csv", "keyword_hits.csv"} | GZIP_FILES_EXT
 CODING_FILES = ["solar_eclipse_codebook.md", "solar_eclipse_types.csv", "solar_eclipse_agreement.json", "precision_codebook.md", "death_penalty_codebook.md", "death_penalty_sample.csv"] + CODING_FILES_EXT
 
 
+SOURCE_TITLES = {   # 1.2.14: full dataset titles where the first sentence of the source note is cut short
+    "lee2024": "Lee, J.-W., Shin, H.-J. & Hong, J., Precipitation data in Seoul, Korea during 1778–1907 (Zenodo dataset, v7)",
+    "lyu2024": "Lyu, Z., Ichikawa, K., Cheng, Y., Hayakawa, H. & Kawamoto, Y., Digitisation of Weather Records of Seungjeongwon Ilgi: A Historical Weather Dynamics Dataset of the Korean Peninsula (1623-1910) (Zenodo dataset, v6)",
+}
+KOGL4_LICENSE = {"name": "KOGL-4", "path": "https://www.kogl.or.kr/info/licenseType4.do",
+                 "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"}
+
+
+def _source_title(en: str) -> str:
+    """First sentence of the source note, ending at the closing parenthesis of '(…): details' where there is one."""
+    t = en.split(". ")[0]
+    return t.split("): ")[0] + ")" if "): " in t else t
+
+
+def _has_gojong(df) -> bool:
+    """True if a Sillok table includes rows or counts from the Gojong and Sunjong records (15053646)."""
+    if "edition" in df and df["edition"].astype(str).str.startswith("wz").any():
+        return True
+    if "king_no" in df and pd.to_numeric(df["king_no"], errors="coerce").isin([26, 27]).any():
+        return True
+    if "year_ce" in df and pd.to_numeric(df["year_ce"], errors="coerce").max() >= 1865:
+        return True
+    if "decade" in df and pd.to_numeric(df["decade"], errors="coerce").max() >= 1870:
+        return True
+    if "period" in df and df["period"].astype(str).str.contains("1910").any():
+        return True
+    return False
+
+
 def write_datapackage(data_dir: Path, files) -> None:
     resources = []
     for f in files:
@@ -1308,12 +1337,16 @@ def write_datapackage(data_dir: Path, files) -> None:
             src = ["de406", "klc"] if f == "lunar_month_starts.csv" else ["de406"]
         if f == "espenak_1392_1863.csv":
             src = ["espenak"]
+        if f.startswith(("articles.csv", "keyword_hits.csv")):
+            src = ["nikh_xml", "nikh_gojong"]   # 1.2.14: the Gojong and Sunjong rows come from 15053646 (KOGL Type 4)
         if f.replace(".gz", "") in SOURCE_MAP_EXT:
             src = SOURCE_MAP_EXT[f.replace(".gz", "")]
         elif f.startswith(("g1_", "g2_", "g3_", "g5_", "g6_")):
             src = ["nikh_xml", "nikh_goryeosa", "nikh_jeolyo", "nikh_sjw", "de406"]
         elif f.startswith("f_"):
             src = ["nikh_sjw"]
+        if src == ["nikh_xml"] and df is not None and _has_gojong(df):
+            src = ["nikh_xml", "nikh_gojong"]   # 1.2.14: tables that include rows or counts from the Gojong and Sunjong records
         desc = None
         if f.startswith("articles.csv"):
             desc = "solar_date_ganji and date_flag (1.2.4): solar_date_ganji follows the article's ganji where a whole lunar month is one day off the converted date (ganji_month_shift) or where the conversion package refused the day (ganji_only); equals solar_date otherwise (blank for ganji_unresolved). Metrics use solar_date."
@@ -1321,11 +1354,11 @@ def write_datapackage(data_dir: Path, files) -> None:
             desc = "n_dated_articles (named n_articles up to 1.1.1) is the number of dated articles of the principal edition (equals a_editions.n_dated), the denominator of the shares; a_editions.n_articles counts all articles including undated front matter."
         resources.append({**({"description": desc} if desc else {}), "name": f.split(".")[0].lower().replace("/", "-"), "path": f, "format": "csv" + (" (gzip)" if f.endswith(".gz") else "") if ".csv" in f else f.rsplit(".", 1)[1], "encoding": "utf-8",
                           "rows": int(len(df)) if df is not None else None,
-                          "licenses": [{"name": "KOGL-1-derivative + CC-BY-4.0", "path": "https://www.kogl.or.kr/info/license.do"}],
-                          "sources": [{"title": SOURCES[k]["en"].split(". ")[0][:160], "path": SOURCES[k]["url"], "license": SOURCES[k]["license"]} for k in src]})
+                          "licenses": [{"name": "KOGL-1-derivative + CC-BY-4.0", "path": "https://www.kogl.or.kr/info/license.do"}] + ([KOGL4_LICENSE] if "nikh_gojong" in src else []),
+                          "sources": [{"title": SOURCE_TITLES.get(k) or _source_title(SOURCES[k]["en"]), "path": SOURCES[k]["url"], "license": SOURCES[k]["license"]} for k in src]})
     pkg = {"profile": "data-package", "name": "sillok-metrics", "title": "Sillok Metrics — derived data", "version": VERSION, "created": BUILD_DATE,
            "homepage": "https://bowonkwon.github.io/Sillok-Metrics/", "contributors": [{"title": "Bowon Kwon", "role": "author"}],
-           "description": "Article-level counts and metrics for the Veritable Records of the Joseon Dynasty (Taejo–Cheoljong). No article text is included; each article ID links to the NIKH site. Source data: NIKH (KOGL Type 1), AKS; astronomy from JPL DE406 and the Espenak–Meeus canon.",
+           "description": "Article-level counts and metrics for the Veritable Records of the Joseon Dynasty (Taejo–Sunjong) and, from 1.2, astronomy articles of the Goryeosa, the Goryeosa-jeolyo and the Seungjeongwon Ilgi. The resources listed here do not republish the records as a whole: the article and keyword tables hold article titles and short keyword excerpts (40 characters either side of the first hit, which covers the whole of a short article; none from the Gojong and Sunjong records, KOGL Type 4), and a few other tables keep short source text where it is what is measured (the Ilgi's weather notes in sjw_days, the compared readings in the f_*_diff tables, keyword contexts in the c_*_articles tables); the coding folder, outside this package, keeps the quotations behind each judgment. Each article ID links to the NIKH site. Each resource lists its sources, including 15053646 wherever Gojong and Sunjong rows or counts are included; the terms of every source are in LICENSE.md. Astronomy from JPL DE406 and the Espenak–Meeus canon.",
            "resources": resources}
     (data_dir / "datapackage.json").write_text(json.dumps(pkg, ensure_ascii=False, indent=1), encoding="utf-8")
 

@@ -2,8 +2,8 @@
  "profile": "data-package",
  "name": "sillok-metrics",
  "title": "Sillok Metrics — derived data",
- "version": "1.2.13",
- "created": "2026-11-24",
+ "version": "1.2.14",
+ "created": "2026-11-25",
  "homepage": "https://bowonkwon.github.io/Sillok-Metrics/",
  "contributors": [
   {
@@ -11,7 +11,7 @@
    "role": "author"
   }
  ],
- "description": "Article-level counts and metrics for the Veritable Records of the Joseon Dynasty (Taejo–Cheoljong). No article text is included; each article ID links to the NIKH site. Source data: NIKH (KOGL Type 1), AKS; astronomy from JPL DE406 and the Espenak–Meeus canon.",
+ "description": "Article-level counts and metrics for the Veritable Records of the Joseon Dynasty (Taejo–Sunjong) and, from 1.2, astronomy articles of the Goryeosa, the Goryeosa-jeolyo and the Seungjeongwon Ilgi. The resources listed here do not republish the records as a whole: the article and keyword tables hold article titles and short keyword excerpts (40 characters either side of the first hit, which covers the whole of a short article; none from the Gojong and Sunjong records, KOGL Type 4), and a few other tables keep short source text where it is what is measured (the Ilgi's weather notes in sjw_days, the compared readings in the f_*_diff tables, keyword contexts in the c_*_articles tables); the coding folder, outside this package, keeps the quotations behind each judgment. Each article ID links to the NIKH site. Each resource lists its sources, including 15053646 wherever Gojong and Sunjong rows or counts are included; the terms of every source are in LICENSE.md. Astronomy from JPL DE406 and the Espenak–Meeus canon.",
  "resources": [
   {
    "description": "solar_date_ganji and date_flag (1.2.4): solar_date_ganji follows the article's ganji where a whole lunar month is one day off the converted date (ganji_month_shift) or where the conversion package refused the day (ganji_only); equals solar_date otherwise (blank for ganji_unresolved). Metrics use solar_date.",
@@ -24,13 +24,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -44,13 +54,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -64,13 +84,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -84,13 +114,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -104,13 +144,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -128,7 +178,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -148,7 +198,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -168,7 +218,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -188,7 +238,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -208,7 +258,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -228,7 +278,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -288,7 +338,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -308,7 +358,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -348,7 +398,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -368,7 +418,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -388,7 +438,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -428,7 +478,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -448,7 +498,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -468,7 +518,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -488,7 +538,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -508,7 +558,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -528,12 +578,12 @@
    ],
    "sources": [
     {
-     "title": "NIKH, 'Veritable Records — supplementary person data' (15053645): 115,859 persons, 336,255 office-holding rows.",
+     "title": "NIKH, 'Veritable Records — supplementary person data' (15053645)",
      "path": "https://www.data.go.kr/data/15053645/fileData.do",
-     "license": "KOGL Type 1 (attribution)"
+     "license": "No restriction (version 20231101 used; the current portal version is KOGL Type 1)"
     },
     {
-     "title": "Academy of Korean Studies, 'Successful candidates of the civil service examination' (15052752): 15,151 examination passers with name, clan seat and year.",
+     "title": "Academy of Korean Studies, 'Successful candidates of the civil service examination' (15052752)",
      "path": "https://www.data.go.kr/data/15052752/fileData.do",
      "license": "No restriction (data.go.kr)"
     }
@@ -553,12 +603,12 @@
    ],
    "sources": [
     {
-     "title": "NIKH, 'Veritable Records — supplementary person data' (15053645): 115,859 persons, 336,255 office-holding rows.",
+     "title": "NIKH, 'Veritable Records — supplementary person data' (15053645)",
      "path": "https://www.data.go.kr/data/15053645/fileData.do",
-     "license": "KOGL Type 1 (attribution)"
+     "license": "No restriction (version 20231101 used; the current portal version is KOGL Type 1)"
     },
     {
-     "title": "Academy of Korean Studies, 'Successful candidates of the civil service examination' (15052752): 15,151 examination passers with name, clan seat and year.",
+     "title": "Academy of Korean Studies, 'Successful candidates of the civil service examination' (15052752)",
      "path": "https://www.data.go.kr/data/15052752/fileData.do",
      "license": "No restriction (data.go.kr)"
     }
@@ -578,12 +628,12 @@
    ],
    "sources": [
     {
-     "title": "NIKH, 'Veritable Records — supplementary person data' (15053645): 115,859 persons, 336,255 office-holding rows.",
+     "title": "NIKH, 'Veritable Records — supplementary person data' (15053645)",
      "path": "https://www.data.go.kr/data/15053645/fileData.do",
-     "license": "KOGL Type 1 (attribution)"
+     "license": "No restriction (version 20231101 used; the current portal version is KOGL Type 1)"
     },
     {
-     "title": "Academy of Korean Studies, 'Successful candidates of the civil service examination' (15052752): 15,151 examination passers with name, clan seat and year.",
+     "title": "Academy of Korean Studies, 'Successful candidates of the civil service examination' (15052752)",
      "path": "https://www.data.go.kr/data/15052752/fileData.do",
      "license": "No restriction (data.go.kr)"
     }
@@ -599,13 +649,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -620,13 +680,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -641,13 +711,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -662,13 +742,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -682,13 +772,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -702,13 +802,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -723,13 +833,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -743,13 +863,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -764,13 +894,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -784,13 +924,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -805,13 +955,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -826,13 +986,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -871,13 +1041,23 @@
     {
      "name": "KOGL-1-derivative + CC-BY-4.0",
      "path": "https://www.kogl.or.kr/info/license.do"
+    },
+    {
+     "name": "KOGL-4",
+     "path": "https://www.kogl.or.kr/info/licenseType4.do",
+     "title": "Source terms of the Gojong and Sunjong rows or counts (data.go.kr 15053646); see LICENSE.md"
     }
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix",
+     "path": "https://www.data.go.kr/data/15053646/fileData.do",
+     "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)"
     }
    ]
   },
@@ -900,12 +1080,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -930,12 +1110,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -955,7 +1135,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -1040,7 +1220,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1050,12 +1230,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1080,7 +1260,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1090,12 +1270,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1120,7 +1300,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1130,12 +1310,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1160,7 +1340,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1170,12 +1350,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1200,7 +1380,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1210,12 +1390,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1280,7 +1460,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1290,12 +1470,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1320,7 +1500,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1330,12 +1510,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1380,6 +1560,26 @@
    ],
    "sources": [
     {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15053647/fileData.do",
+     "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History, 'Korean History Database — Goryeosa original text' (data.go.kr 15053637, no restriction)",
+     "path": "https://www.data.go.kr/data/15053637/fileData.do",
+     "license": "no restriction (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
+     "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15064218/fileData.do",
+     "license": "KOGL Type 1 (attribution)"
+    },
+    {
      "title": "NASA/JPL Small-Body Database — perihelion times of the 376 comets with perihelion before 1911 (queried 2026-11-02)",
      "path": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
      "license": "public (NASA)"
@@ -1399,6 +1599,26 @@
     }
    ],
    "sources": [
+    {
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15053647/fileData.do",
+     "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History, 'Korean History Database — Goryeosa original text' (data.go.kr 15053637, no restriction)",
+     "path": "https://www.data.go.kr/data/15053637/fileData.do",
+     "license": "no restriction (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
+     "license": "KOGL Type 1 (attribution)"
+    },
+    {
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15064218/fileData.do",
+     "license": "KOGL Type 1 (attribution)"
+    },
     {
      "title": "NASA/JPL Small-Body Database — perihelion times of the 376 comets with perihelion before 1911 (queried 2026-11-02)",
      "path": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
@@ -1420,7 +1640,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1430,12 +1650,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1460,7 +1680,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1470,12 +1690,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1500,7 +1720,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1510,12 +1730,12 @@
      "license": "no restriction (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr, KOGL Type 1)",
-     "path": "https://www.data.go.kr/",
+     "title": "National Institute of Korean History, 'Goryeosa-jeolyo original text' (data.go.kr 15115521, KOGL Type 1)",
+     "path": "https://www.data.go.kr/data/15115521/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
@@ -1540,7 +1760,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -1560,7 +1780,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -1580,12 +1800,12 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "Lyu, Z., Ichikawa, K., Cheng, Y., Hayakawa, H",
+     "title": "Lyu, Z., Ichikawa, K., Cheng, Y., Hayakawa, H. & Kawamoto, Y., Digitisation of Weather Records of Seungjeongwon Ilgi: A Historical Weather Dynamics Dataset of the Korean Peninsula (1623-1910) (Zenodo dataset, v6)",
      "path": "https://doi.org/10.5281/zenodo.8382243",
      "license": "CC BY 4.0"
     }
@@ -1605,12 +1825,12 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "Lyu, Z., Ichikawa, K., Cheng, Y., Hayakawa, H",
+     "title": "Lyu, Z., Ichikawa, K., Cheng, Y., Hayakawa, H. & Kawamoto, Y., Digitisation of Weather Records of Seungjeongwon Ilgi: A Historical Weather Dynamics Dataset of the Korean Peninsula (1623-1910) (Zenodo dataset, v6)",
      "path": "https://doi.org/10.5281/zenodo.8382243",
      "license": "CC BY 4.0"
     }
@@ -1630,12 +1850,12 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "Lee J.-W., Shin H.-J., Hong J",
+     "title": "Lee, J.-W., Shin, H.-J. & Hong, J., Precipitation data in Seoul, Korea during 1778–1907 (Zenodo dataset, v7)",
      "path": "https://doi.org/10.5281/zenodo.11076768",
      "license": "CC BY 4.0"
     }
@@ -1655,12 +1875,12 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "Lee J.-W., Shin H.-J., Hong J",
+     "title": "Lee, J.-W., Shin, H.-J. & Hong, J., Precipitation data in Seoul, Korea during 1778–1907 (Zenodo dataset, v7)",
      "path": "https://doi.org/10.5281/zenodo.11076768",
      "license": "CC BY 4.0"
     }
@@ -1680,7 +1900,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -1700,12 +1920,12 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "Lee J.-W., Shin H.-J., Hong J",
+     "title": "Lee, J.-W., Shin, H.-J. & Hong, J., Precipitation data in Seoul, Korea during 1778–1907 (Zenodo dataset, v7)",
      "path": "https://doi.org/10.5281/zenodo.11076768",
      "license": "CC BY 4.0"
     }
@@ -1725,14 +1945,14 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     },
     {
-     "title": "Korea Meteorological Administration, ASOS daily data service (data.go.kr, KOGL Type 1): Seoul (108), 1907-10-01 to 1910-12-31 — daily precipitation, mean cloud ",
+     "title": "Korea Meteorological Administration, ASOS daily data service (data.go.kr, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15059093/openapi.do",
-     "license": "KOGL Type 1 (attribution)"
+     "license": "KOGL Type 1 (attribution); the portal page also shows a third-party rights notice (copyright notice)"
     }
    ]
   },
@@ -1750,7 +1970,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -1770,7 +1990,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1): 297 XML volumes, 104,074 day nodes, 1,792,433 articles",
+     "title": "National Institute of Korean History, 'Seungjeongwon Ilgi' (data.go.kr 15064218, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15064218/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }
@@ -1790,7 +2010,7 @@
    ],
    "sources": [
     {
-     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type ",
+     "title": "National Institute of Korean History (Ministry of Education), 'Veritable Records of the Joseon Dynasty — original text' (data.go.kr dataset 15053647, KOGL Type 1)",
      "path": "https://www.data.go.kr/data/15053647/fileData.do",
      "license": "KOGL Type 1 (attribution)"
     }

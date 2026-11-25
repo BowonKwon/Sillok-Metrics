@@ -19,7 +19,7 @@ Fields
 SITE = {
     "ko": {"title": "실록 메트릭스", "subtitle": "조선왕조실록을 기사 단위로 센 수치와, 수치마다 붙인 신뢰도"},
     "en": {"title": "Sillok Metrics", "subtitle": "The Veritable Records of the Joseon Dynasty counted article by article, with a reliability card on every number"},
-    "version": "1.2.13",
+    "version": "1.2.14",
 }
 
 SERIES = {
@@ -39,7 +39,12 @@ SOURCES = {
     "nikh_persons": {
         "ko": "국사편찬위원회, 「조선왕조실록 정보_부가정보 인물 데이터」(15053645): 인물 115,859명·관직 이력 336,255행.",
         "en": "NIKH, 'Veritable Records — supplementary person data' (15053645): 115,859 persons, 336,255 office-holding rows.",
-        "license": "KOGL Type 1 (attribution)", "url": "https://www.data.go.kr/data/15053645/fileData.do",
+        "license": "No restriction (version 20231101 used; the current portal version is KOGL Type 1)", "url": "https://www.data.go.kr/data/15053645/fileData.do",
+    },
+    "nikh_gojong": {
+        "ko": "교육부 국사편찬위원회, 「조선왕조실록 정보_고순종실록 원문」(공공데이터포털 15053646, 공공누리 제4유형). 고종·순종실록과 순종실록부록. 본문은 건수 계산과 사형 표본 38건의 판정에만 읽었고 제목·발췌·인용은 싣지 않는다.",
+        "en": "National Institute of Korean History (Ministry of Education), 'Veritable Records of Gojong and Sunjong — original text' (data.go.kr 15053646, KOGL Type 4), with the Sunjong appendix. The text is read only to compute counts and to code 38 articles of the death-penalty sample; no title, excerpt or quotation is published.",
+        "license": "KOGL Type 4 (attribution, non-commercial, no derivatives)", "url": "https://www.data.go.kr/data/15053646/fileData.do",
     },
     "aks_munkwa": {
         "ko": "한국학중앙연구원, 「조선조문과급제자」(15052752): 문과 급제자 15,151명의 성명·본관·급제 연도.",

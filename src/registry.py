@@ -172,7 +172,7 @@ METRICS = [
                  reading="If most revised-edition days also appear in the original, the revision selects and comments; if not, it supplements.",
                  caveat="Sharing a day does not mean the texts agree.")),
     dict(id="gwanghae_deletion", series="B", table="b_gwanghae", unit="share", fmt=".1%", reliability="exact",
-         ko=dict(name="광해군일기 산삭율", definition="중초본에서 산삭(削) 표시된 글자의 비율과, 중초본→정초본의 기사 수·글자 수 감소율.",
+         ko=dict(name="광해군일기 산삭률", definition="중초본에서 산삭(削) 표시된 글자의 비율과, 중초본→정초본의 기사 수·글자 수 감소율.",
                  formula="산삭 표시 안 한자 수 / 중초본 한자 수; 1 − 정초본 기사 수 / 중초본 기사 수; 글자도 같게",
                  reading="기사 수는 15% 줄었고, 글자 수 감소율과 산삭 표시 비율은 표에서 본다. 세 숫자가 서로 다른 것은 산삭이 기사 전체가 아니라 구절 단위로도 이루어졌기 때문이다.",
                  caveat="산삭 표시는 국편 입력(proofreading 요소)을 따른다. 정초본에 새로 보태진 글은 이 지표에 들어가지 않는다."),

@@ -119,6 +119,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:.55rem 1.4rem;margin:0
 dd.formula{font-family:ui-monospace,"SF Mono",Consolas,"Noto Sans KR",monospace;font-size:.9rem;background:var(--bg2);border-radius:6px;padding:.45rem .65rem;line-height:1.6}
 /* 2026-12-19: wide charts keep their own size at every screen width and scroll sideways when the column is narrower (it was phones only, so 641-1024px drew chart text at 6-9px) */
 .sx{overflow-x:auto;-webkit-overflow-scrolling:touch}.sx>svg{min-width:calc(var(--vw)*1px);max-width:none}
+.sxh{display:none;margin:.3rem 0 0;font-size:.8rem;color:var(--fg2)}.sx.over+.sxh{display:block}
 @media(max-width:640px){dl{grid-template-columns:1fr}dt{margin-top:.5rem}}
 table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6rem 0}
 th,td{border-bottom:1px solid var(--line2);padding:.42rem .6rem;text-align:left;vertical-align:top}
@@ -207,6 +208,7 @@ def _fmt(v, spec) -> str:
 
 
 CSS += ' main.wide{max-width:1300px} .crumbs{font-size:.84rem;color:var(--fg3);margin:-.4rem 0 .9rem} .crumbs .sep{margin:0 .25rem} .crumbs [aria-current]{color:var(--fg2)} .leaf{display:grid;grid-template-columns:220px minmax(0,1fr);gap:2rem;align-items:start} .sibs{position:sticky;top:4.2rem;max-height:calc(100vh - 5rem);overflow:auto;font-size:.84rem;border-right:1px solid var(--line);padding-right:.8rem} .sibs ol,.sibs-m ol{list-style:none;margin:.2rem 0 .8rem;padding:0} .sibs li a,.sibs-m li a{display:block;padding:.18rem .4rem;border-radius:6px;color:var(--fg2)} .sibs li a:hover,.sibs-m li a:hover{background:var(--bg2);text-decoration:none} .sibs a[aria-current],.sibs-m a[aria-current]{background:var(--bg2);color:var(--fg);font-weight:600} .sibs summary,.sibs-m summary{cursor:pointer;font-weight:600;color:var(--fg);margin:.3rem 0} .sibs .sg{font-weight:600;margin:.2rem 0} .sibs-m{display:none;border:1px solid var(--line);border-radius:10px;padding:.4rem .8rem;margin:0 0 1rem;font-size:.9rem} .pn{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1rem;font-size:.92rem} .pn a[rel=next]{margin-left:auto;text-align:right} .pn small{display:block;color:var(--fg3)} @media(max-width:860px){.leaf{display:block}.sibs{display:none}.sibs-m{display:block}} @media print{.crumbs,.sibs,.sibs-m,.pn{display:none}.leaf{display:block}}'
+JS += ';(function(){function f(){document.querySelectorAll(".sx").forEach(function(b){b.classList.toggle("over",b.scrollWidth>b.clientWidth+1)})}f();addEventListener("resize",f)})()'
 JS += ';document.addEventListener("keydown",function(e){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;var t=e.target;if(t&&t.closest&&t.closest("input,textarea,select,[contenteditable]"))return;var a=null;if(e.key==="ArrowLeft")a=document.querySelector("a[rel=prev]");else if(e.key==="ArrowRight")a=document.querySelector("a[rel=next]");if(a){location.href=a.href}});var sb=document.querySelector(".sibs"),cu=sb&&sb.querySelector("a[aria-current]");if(cu){sb.scrollTop=cu.offsetTop-sb.clientHeight/2}'
 
 LEAF_T = {"ko": dict(crumbs="위치", sibs="같은 계열", others="이 계열의 다른 면", pn="이전·다음", prev="이전", next="다음", next_group="다음 계열"),
@@ -265,20 +267,25 @@ def king_leaf(D, lang, edition):
 _WIDE_SVG = re.compile(r"""<svg\b[^>]*\bviewBox=(["'])0 0 (\d+)(?:\.\d+)? [^"']*\1[^>]*>.*?</svg>""", re.S)
 
 
-def wrap_wide_svgs(body: str) -> str:
+SX_HINT = {"ko": "그림을 옆으로 밀어 끝까지 볼 수 있다.", "en": "Scroll the chart sideways to see all of it."}
+
+
+def wrap_wide_svgs(body: str, lang: str = "ko") -> str:
     """Put every chart at least 500 units wide in a <div class="sx"> that carries its width (1.2.9). On a narrow screen the
     stylesheet lets that box scroll sideways and draws the chart at its own size, so chart text keeps the size it was laid
     out for instead of shrinking to 4px. On wider screens the box changes nothing."""
     def one(m):
         w = int(m.group(2))
-        return f'<div class="sx" style="--vw:{w}">{m.group(0)}</div>' if w >= 500 else m.group(0)
+        # 2026-12-19: a hint line after each box; the script below shows it only while that box is narrower than its chart
+        hint = SX_HINT[lang]
+        return f'<div class="sx" style="--vw:{w}">{m.group(0)}</div><p class="sxh">{hint}</p>' if w >= 500 else m.group(0)
     return _WIDE_SVG.sub(one, body)
 
 
 def page(lang: str, title: str, body: str, depth: int = 1, desc: str = "", active: str = "", leaf=None) -> str:
     if leaf:   # 1.2.6: breadcrumb, same-series list and previous/next on metric and reign pages
         body = leaf_html(lang, leaf, body)
-    body = wrap_wide_svgs(body)
+    body = wrap_wide_svgs(body, lang)
     body = add_gloss(body, lang, "end" if active in ("method", "reading") else "card")   # 1.2.10
     # 1.2.11: after the glosses (they add the terms section) — a link on every section heading, and a section list
     # on pages with three or more sections

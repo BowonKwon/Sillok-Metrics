@@ -26,8 +26,9 @@ from registry import METRICS, PRIOR, SERIES, SITE, SOURCES
 from rel_gloss import add_gloss, GLOSS_CSS  # 1.2.10: plain-language notes for the words of the reliability cards
 
 VERSION = SITE["version"]
+import term_gloss  # noqa: E402  1.2.15
 import site_nav  # 1.2.11: section ids, section lists, a button back to the list
-BUILD_DATE = "2026-11-25"
+BUILD_DATE = "2026-12-21"
 REPO = "https://github.com/BowonKwon/Sillok-Metrics"
 NIKH = "https://sillok.history.go.kr"
 
@@ -267,6 +268,9 @@ def king_leaf(D, lang, edition):
 _WIDE_SVG = re.compile(r"""<svg\b[^>]*\bviewBox=(["'])0 0 (\d+)(?:\.\d+)? [^"']*\1[^>]*>.*?</svg>""", re.S)
 
 
+# 1.2.15: the unit tag of a metric page in Korean (it was left in English)
+UNIT_KO = {"articles": "기사 수", "characters": "글자 수", "characters/year": "1년당 글자 수", "days": "일수", "days per 1,000": "1,000건당 일수",
+           "per 1,000": "1,000건당", "ratio": "배율", "share": "비율", "degrees": "각도(°)"}
 SX_HINT = {"ko": "그림을 옆으로 밀어 끝까지 볼 수 있다.", "en": "Scroll the chart sideways to see all of it."}
 
 
@@ -286,7 +290,13 @@ def page(lang: str, title: str, body: str, depth: int = 1, desc: str = "", activ
     if leaf:   # 1.2.6: breadcrumb, same-series list and previous/next on metric and reign pages
         body = leaf_html(lang, leaf, body)
     body = wrap_wide_svgs(body, lang)
-    body = add_gloss(body, lang, "end" if active in ("method", "reading") else "card")   # 1.2.10
+    # 1.2.15: pages without a reliability card (home, lists, sources, data, reign pages) get the terms section at the end too
+    where = "end" if active in ("method", "reading") or '<div class="spec rel">' not in body else "card"
+    if active in ("home", "reading"):   # 1.2.15: their 95% is a match rate, not an interval
+        body = "<!--gloss-skip:interval-->" + body
+    text0 = term_gloss.page_text(body)   # before any note is added, so the notes do not trigger each other
+    body = add_gloss(body, lang, where)   # 1.2.10
+    body = term_gloss.add_terms(body, text0, lang, where)   # 1.2.15: this site's abbreviations and technical words
     # 1.2.11: after the glosses (they add the terms section) — a link on every section heading, and a section list
     # on pages with three or more sections
     body, _items = site_nav.anchor_html(body, lang, title)
@@ -475,6 +485,8 @@ def table_html(df: pd.DataFrame, cols, tid: str, lang: str, filt=True) -> str:
                 style = f' style="width:{int(50/len(wide))}%"'
             elif c == "nikh_url":
                 style = ' style="width:10%"'
+        if lang == "ko":   # 1.2.15: the interval ends in Korean
+            hname = {"95% lo": "95% 구간 아래 끝", "95% hi": "95% 구간 위 끝"}.get(hname, hname)
         out.append(f'<th class="{"num" if spec else ""}"{style}>{esc(cap(hname, lang))}</th>')
     out.append("</tr></thead><tbody>")
     for _, r in df.iterrows():
@@ -730,7 +742,7 @@ def metric_figure(m, D: Data, lang) -> str:
                              f"Seen the other way around: of the {len(rec)} computed eclipses visible from Seoul in 1392–1863, {int(rec.has_article_w1.sum())} ({rec.has_article_w1.mean():.0%}) have a '日食' article within ±1 day. Capture rates by magnitude are not broken out in this version.") + "</p>")
         A = D.solar_art.copy(); A["type_l"] = A.type.map(t["type_names"])
         out.append("<h3>" + ("기사 전체(322건, 날짜 있는 것)" if lang == "ko" else "All dated articles (322)") + "</h3>" +
-                   table_html(A, [("article_id", "ID", None), ("solar_date", ("양력(1582년 전은 율리우스력)" if lang == "ko" else "solar date (Julian before 1582)"), None), ("type_l", ("유형" if lang == "ko" else "type"), None), ("match_seoul_w1", ("서울 ±1일" if lang == "ko" else "Seoul ±1 d"), None), ("match_earth_w1", ("지구 ±1일" if lang == "ko" else "Earth ±1 d"), None), ("days_to_nearest_seoul_eclipse", ("가장 가까운 서울 일식까지(일)" if lang == "ko" else "days to nearest Seoul eclipse"), ",.0f"), ("nikh_url", t["nikh_link"], None)], "t_solar_art", lang))
+                   table_html(A, [("article_id", "ID", None), ("solar_date", ("양력(1582-10-15 이전은 율리우스력)" if lang == "ko" else "solar date (Julian calendar before 15 Oct 1582)"), None), ("type_l", ("유형" if lang == "ko" else "type"), None), ("match_seoul_w1", ("서울 ±1일" if lang == "ko" else "Seoul ±1 d"), None), ("match_earth_w1", ("지구 ±1일" if lang == "ko" else "Earth ±1 d"), None), ("days_to_nearest_seoul_eclipse", ("가장 가까운 서울 일식까지(일)" if lang == "ko" else "days to nearest Seoul eclipse"), ",.0f"), ("nikh_url", t["nikh_link"], None)], "t_solar_art", lang))
     elif mid == "lunar_eclipse_match":
         l = D.lunar.copy(); l["window_l"] = l.window.map(lambda w: t["windows"].get(w if w != "match_seoul_w1" else "match_seoul_w1_l", w))
         out.append(table_html(l, [("window_l", ("대조 창" if lang == "ko" else "window"), None), ("n", t["n"], ",.0f"), ("matched", ("일치" if lang == "ko" else "matched"), ",.0f"), ("rate", t["share"], ".1%"), ("ci_lo", "95% lo", ".1%"), ("ci_hi", "95% hi", ".1%")], "t_lunar", lang, filt=False))
@@ -1014,11 +1026,11 @@ def venus_plain(D, lang) -> str:
     (inferior conjunction, synodic period, Rayleigh Z) are explained before the spec box and the charts use them.
     Numbers from c_venus.csv."""
     v0 = D.venus.iloc[0]
-    return ("<p class='src'>" + (f"쉽게 말하면 — 지구에서 보면 금성은 583.92일(약 1년 7개월)마다 해와 지구 사이, 해와 거의 같은 방향을 지난다. 이때를 내합이라 하고, 이 무렵의 금성은 햇빛에 묻혀 보이지 않는다. 내합 앞뒤로 해에서 떨어진 자리에 있을 때는 밝게 빛나, 하늘이 맑으면 낮에도 눈에 띌 수 있다. "
+    return ("<p class='src'>" + (f"쉽게 말하면 — 지구에서 보면 금성은 583.92일(약 1년 7개월)마다 해와 지구 사이, 해와 거의 같은 방향을 지난다. 이때를 내합이라 하고, 이 무렵의 금성은 보통 햇빛에 묻혀 맨눈으로 보기 어렵다. 내합 앞뒤로 해에서 떨어진 자리에 있을 때는 밝게 빛나, 하늘이 맑으면 낮에도 눈에 띌 수 있다. "
                                         f"그러니 「낮에 금성이 보였다」는 기록이 실제로 본 것을 적은 것이라면, 기록한 날은 583.92일마다 되풀이되고 내합 앞뒤에 몰리되 내합 바로 그 무렵에는 드물어야 한다. 아래 두 그림이 이것을 본다. "
                                         f"첫 그림의 레일리 Z 는 기록일을 한 주기 길이의 둥근 시계판 위에 찍었을 때 점이 한쪽으로 얼마나 쏠리는지를 나타내는 수다. 주기 하나를 정해 두고 보면, 날짜가 아무렇게나 흩어져 있을 때 평균 1 이고 스무 번에 열아홉 번꼴로 3 을 넘지 않는다. 이 기록 {int(v0.n_days):,}일은 {v0.best_period_days:.1f}일 주기에서 {v0.rayleigh_Z_best:,.0f}이다."
                                         if lang == "ko" else
-                                        f"In everyday terms: seen from the Earth, Venus passes between the Sun and the Earth, in nearly the same direction as the Sun, every 583.92 days (about a year and seven months). That moment is the inferior conjunction, and around it Venus is lost in the Sun's glare. On either side of it, when Venus stands away from the Sun, it shines brightly and in a clear sky can be noticed even in daylight. "
+                                        f"In everyday terms: seen from the Earth, Venus passes between the Sun and the Earth, in nearly the same direction as the Sun, every 583.92 days (about a year and seven months). That moment is the inferior conjunction, and around it Venus is usually lost in the Sun's glare to the naked eye. On either side of it, when Venus stands away from the Sun, it shines brightly and in a clear sky can be noticed even in daylight. "
                                         f"So if the records that 'Venus was seen in daytime' set down real sightings, their dates should repeat every 583.92 days and cluster on both sides of the conjunction, while the conjunction itself should be rare. The two charts below check this. "
                                         f"The Rayleigh Z of the first chart measures how far the dates lean to one side when they are marked on a round clock face one period long. For a fixed period, dates scattered at random give 1 on average and stay below 3 about nineteen times in twenty; these {int(v0.n_days):,} record days give {v0.rayleigh_Z_best:,.0f} at a period of {v0.best_period_days:.1f} days.") + "</p>")
 
@@ -1026,7 +1038,7 @@ def venus_plain(D, lang) -> str:
 def metric_page(m, D, lang):
     t = T[lang]; L = m[lang]
     hv, hl = headline(m, D, lang)
-    body = [f'<div class="eyebrow"><span class="tag layer">{esc(SERIES[m["series"]][lang])}</span><span class="tag">{esc(m["unit"])}</span></div>',
+    body = [f'<div class="eyebrow"><span class="tag layer">{esc(SERIES[m["series"]][lang])}</span><span class="tag">{esc(UNIT_KO.get(m["unit"], m["unit"]) if lang == "ko" else m["unit"])}</span></div>',
             f'<div class="mhero"><div><h1>{esc(L["name"])}</h1><p class="lead">{esc(L["definition"])}</p></div><div class="big">{esc(hv)}<small>{esc(hl)}</small></div></div>',
             take_block(m["takeaway"][lang], lang),
             (venus_plain(D, lang) if m["id"] == "venus_phase" else ""),

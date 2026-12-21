@@ -19,7 +19,7 @@ Site: https://bowonkwon.github.io/Sillok-Metrics/ (한국어 · English) · Hub:
 |---|---|
 | `docs/` | the built site (GitHub Pages source): `ko/`, `en/`, `data/` |
 | `data/` | derived CSVs (one per table), `datapackage.json`, `coding/` (codebooks and every coding judgment) |
-| `src/` | `registry.py` (every metric's definition, in one place) and `takeaways.py` (page takeaways), `build_articles.py`, `check_articles.py`, `extract_keywords.py`, `export_coding_input.py`, `astro.py`, `espenak.py`, `check_calendar.py`, `metrics_a.py`–`metrics_e.py`, `merge_coding.py`, `reliability.py`, `build_site.py`; 1.2: `build_articles_ext.py` (Goryeosa, Jeolyo, Ilgi tables), `weather_tokens.py` (token rule R1), `astro_ext.py` (918–1910, two sites), `export_coding_input_ext.py`, `check_coding.py`, `metrics_f.py`, `metrics_g.py`, `site_ext.py`, `fetch_asos.py`; 1.2.1: `extract_keywords_sillok_ext.py`; 1.2.10: `rel_gloss.py`; 1.2.11: `site_nav.py`; 1.2.13: `fig_notes.py` (the plain-language notes under every chart) |
+| `src/` | `registry.py` (every metric's definition, in one place) and `takeaways.py` (page takeaways), `build_articles.py`, `check_articles.py`, `extract_keywords.py`, `export_coding_input.py`, `astro.py`, `espenak.py`, `check_calendar.py`, `metrics_a.py`–`metrics_e.py`, `merge_coding.py`, `reliability.py`, `build_site.py`; 1.2: `build_articles_ext.py` (Goryeosa, Jeolyo, Ilgi tables), `weather_tokens.py` (token rule R1), `astro_ext.py` (918–1910, two sites), `export_coding_input_ext.py`, `check_coding.py`, `metrics_f.py`, `metrics_g.py`, `site_ext.py`, `fetch_asos.py`; 1.2.1: `extract_keywords_sillok_ext.py`; 1.2.10: `rel_gloss.py`; 1.2.11: `site_nav.py`; 1.2.13: `fig_notes.py` (the plain-language notes under every chart); 1.2.15: `term_gloss.py` (this site's abbreviations and technical words, explained on the pages that use them) |
 
 ## 공개 자료로 재현되는 범위 / What the public files reproduce
 
@@ -56,9 +56,15 @@ python src/reliability.py && python src/build_site.py --out docs
 
 Code: MIT. Site text and this project's own contributions: CC BY 4.0. Derived tables keep each source's terms: KOGL Type 1 and unrestricted sources (attribution above), two CC BY 4.0 Zenodo datasets, and KOGL Type 4 for the Gojong and Sunjong rows. See `LICENSE.md`.
 
+## 이번 판 / This version
+
+1.2.15 (2026-12-21) — 낱말 풀이: JD · DE406 · ΔT 같은 약어와 내합 · 능범 · 객성 · 중앙값 같은 전문 용어를 그 낱말이 나오는 면마다 「이 면의 낱말」(카드가 없는 면은 끝의 「낱말 풀이」)에 풀었다(그림 설명이 이미 푼 면은 빼고). 금성 면 공식의 위상 서술을 실제 계산대로 바로잡았다. 수치 · 그림 · 자료 행은 그대로다. 판마다 바뀐 것은 사이트 방법 면의 「판」에 있다.
+
+1.2.15 (2026-12-21) — glosses: abbreviations such as JD, DE406 and ΔT and technical words such as inferior conjunction, 犯, 客星 and median are explained on every page that uses them (except where a chart caption already explains them), under 'Words used on this page' (or a terms section at the end of pages without a reliability card). The Venus page's formula now states the phase as it is computed. No number, chart or data row changed. The Versions section of the Method page lists the changes in each version.
+
 ## 인용 / Citation
 
-Kwon, Bowon (2026). *Sillok Metrics* 1.2.14. https://bowonkwon.github.io/Sillok-Metrics/
+Kwon, Bowon (2026). *Sillok Metrics* 1.2.15. https://bowonkwon.github.io/Sillok-Metrics/
 
 ## 일러두기 · Note
 
